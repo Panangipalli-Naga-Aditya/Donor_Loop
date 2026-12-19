@@ -1,0 +1,6 @@
+{
+  "name": "DonorLoop",
+  "description": "Every Drop Connects Lives. A centralized blood donation coordination platform connecting blood donors with requesters and tracking donor responses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

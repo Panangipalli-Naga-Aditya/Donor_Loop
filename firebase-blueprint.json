@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private authenticated user account profile containing PII (owner or admin only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 150 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["donor", "requester", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "mobile", "city", "state", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator grant record managed solely by existing administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grantedBy", "createdAt"]
+    },
+    "DonorPublic": {
+      "title": "DonorPublic",
+      "description": "Privacy-masked public donor directory listing containing zero direct contact PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "availability": { "type": "string", "enum": ["Available", "Temporarily Unavailable"] },
+        "preferredContact": { "type": "string", "enum": ["Phone Call", "SMS", "Email", "WhatsApp"] },
+        "verifiedByCoordinator": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "completedConnections": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "displayName",
+        "bloodGroup",
+        "city",
+        "district",
+        "state",
+        "availability",
+        "preferredContact",
+        "verifiedByCoordinator",
+        "isActive",
+        "completedConnections",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DonorPrivate": {
+      "title": "DonorPrivate",
+      "description": "Strictly private donor PII readable only by the owning donor or an administrator.",
+      "type": "object",
+      "properties": {
+        "donorId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "maxLength": 30 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "mobile": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 150 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "preferredContact": { "type": "string", "enum": ["Phone Call", "SMS", "Email", "WhatsApp"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "donorId",
+        "ownerId",
+        "fullName",
+        "age",
+        "gender",
+        "bloodGroup",
+        "mobile",
+        "email",
+        "city",
+        "area",
+        "state",
+        "preferredContact",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Public coordination summary for a blood request (no requester phone or email PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "patientReferenceName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "unitsRequired": { "type": "integer" },
+        "hospitalName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "hospitalCity": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hospitalLocation": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "requiredDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "urgency": { "type": "string", "enum": ["Normal", "Urgent", "Emergency"] },
+        "status": { "type": "string", "enum": ["Pending", "Matched", "In Progress", "Fulfilled", "Closed", "Cancelled"] },
+        "responseCount": { "type": "integer" },
+        "acceptedCount": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requesterId",
+        "requesterName",
+        "patientReferenceName",
+        "bloodGroup",
+        "unitsRequired",
+        "hospitalName",
+        "hospitalCity",
+        "hospitalLocation",
+        "requiredDate",
+        "description",
+        "urgency",
+        "status",
+        "responseCount",
+        "acceptedCount",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RequestPrivate": {
+      "title": "RequestPrivate",
+      "description": "Protected requester contact details unlocked only to requester, admin, or donors who accepted.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterContactPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "requesterContactEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "requesterId", "requesterContactPhone", "requesterContactEmail", "createdAt", "updatedAt"]
+    },
+    "DonorResponse": {
+      "title": "DonorResponse",
+      "description": "Response and consent-scoped contact sharing record between a donor and a blood request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "donorBloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "donorCity": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Invited", "Accepted", "Declined"] },
+        "note": { "type": "string", "maxLength": 500 },
+        "sharedMobile": { "type": "string", "maxLength": 30 },
+        "sharedEmail": { "type": "string", "maxLength": 150 },
+        "sharedPreferredContact": { "type": "string", "maxLength": 30 },
+        "sharedArea": { "type": "string", "maxLength": 100 },
+        "respondedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requestId",
+        "donorId",
+        "donorOwnerId",
+        "requesterId",
+        "donorName",
+        "donorBloodGroup",
+        "donorCity",
+        "status",
+        "note",
+        "sharedMobile",
+        "sharedEmail",
+        "sharedPreferredContact",
+        "sharedArea",
+        "respondedAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry readable and manageable only by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 150 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "resolved", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Append-only coordination audit log readable only by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "actorRole": { "type": "string", "enum": ["donor", "requester", "admin"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "entityId": { "type": "string", "maxLength": 64 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "actorRole", "action", "entityId", "timestamp"]
+    },
+    "DonorContact": {
+      "title": "DonorContact",
+      "description": "Signed-in donor address and phone directory entry for coordination and Google Maps routing.",
+      "type": "object",
+      "properties": {
+        "donorId": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "mobile": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "preferredContact": { "type": "string", "enum": ["Phone Call", "SMS", "Email", "WhatsApp"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donorId", "ownerId", "fullName", "bloodGroup", "mobile", "email", "address", "city", "state", "preferredContact", "updatedAt"]
+    },
+    "PublicKeyDoc": {
+      "title": "PublicKeyDoc",
+      "description": "Public ECDH P-256 JWK key used for hybrid E2EE conversation key wrapping (never stores private keys).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "publicJwk": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicJwk", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Two-participant end-to-end encrypted chat thread readable only by the two participants and administrator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "participantMeta": { "type": "object" },
+        "wrappedKeys": { "type": "object" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bloodGroup": { "type": "string", "maxLength": 6 },
+        "messageCount": { "type": "integer" },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "participantMeta", "wrappedKeys", "subject", "bloodGroup", "messageCount", "lastSenderId", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Immutable AES-256-GCM ciphertext message belonging to an encrypted chat thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["donor", "requester", "admin"] },
+        "ciphertext": { "type": "string", "minLength": 4, "maxLength": 8000 },
+        "iv": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "senderName", "senderRole", "ciphertext", "iv", "createdAt"]
+    },
+    "LiveLocation": {
+      "title": "LiveLocation",
+      "description": "Real-time shared GPS coordinates between a request's requester and accepted donor(s) with explicit toggleable consent.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["donor", "requester"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "heading": { "type": "number" },
+        "speed": { "type": "number" },
+        "isSharing": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "requestId", "role", "displayName", "lat", "lng", "accuracy", "heading", "speed", "isSharing", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user accounts and roles."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted administrator grant documents."
+    },
+    "/donor_public/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPublic" },
+      "description": "Privacy-masked public donor directory listings."
+    },
+    "/donor_private/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPrivate" },
+      "description": "Strictly private donor contact details and demographics."
+    },
+    "/donor_contacts/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorContact" },
+      "description": "Authenticated donor address and phone directory for routing and contact."
+    },
+    "/user_keys/{userId}": {
+      "schema": { "$ref": "#/entities/PublicKeyDoc" },
+      "description": "Public ECDH encryption keys for chat key wrapping."
+    },
+    "/app_keys/{keyId}": {
+      "schema": { "$ref": "#/entities/PublicKeyDoc" },
+      "description": "Published administrator public key for encrypted thread oversight."
+    },
+    "/chats/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "End-to-end encrypted chat threads restricted to participants and admin."
+    },
+    "/chats/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Immutable AES-256-GCM ciphertext messages."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Public blood request coordination listings."
+    },
+    "/request_private/{requestId}": {
+      "schema": { "$ref": "#/entities/RequestPrivate" },
+      "description": "Consent-gated requester phone and email contacts."
+    },
+    "/requests/{requestId}/responses/{donorOwnerId}": {
+      "schema": { "$ref": "#/entities/DonorResponse" },
+      "description": "Subcollection of donor responses scoped to parent request."
+    },
+    "/requests/{requestId}/live_locations/{userId}": {
+      "schema": { "$ref": "#/entities/LiveLocation" },
+      "description": "Real-time GPS coordinates shared strictly between the requester, accepted donor(s), and admin."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form submissions managed by administrators."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable coordination audit trail."
+    }
+  }
+}

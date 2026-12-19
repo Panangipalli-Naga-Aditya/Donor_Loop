@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #310817;
+  --color-plum: #190D27;
+  --color-crimson: #D7193F;
+  --color-coral: #FF4D6D;
+  --color-rose: #FF8298;
+  --color-champagne: #F8E8DC;
+  --color-ivory: #FFF8F4;
+  --color-lavender: #D8C7F2;
+  --color-charcoal: #17131D;
+
+  --font-heading: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #D7193F;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature DonorLoop dark atmospheric canvas */
+.dl-hero-canvas {
+  background:
+    radial-gradient(62% 55% at 74% 38%, rgba(215, 25, 63, 0.34) 0%, rgba(49, 8, 23, 0) 70%),
+    radial-gradient(48% 52% at 14% 18%, rgba(216, 199, 242, 0.14) 0%, rgba(25, 13, 39, 0) 68%),
+    radial-gradient(44% 46% at 88% 85%, rgba(255, 77, 109, 0.18) 0%, rgba(25, 13, 39, 0) 70%),
+    linear-gradient(135deg, #310817 0%, #240920 46%, #190D27 100%);
+}
+
+.dl-dark-band {
+  background:
+    radial-gradient(50% 60% at 18% 20%, rgba(215, 25, 63, 0.22) 0%, rgba(25, 13, 39, 0) 70%),
+    radial-gradient(45% 55% at 86% 80%, rgba(216, 199, 242, 0.12) 0%, rgba(25, 13, 39, 0) 72%),
+    linear-gradient(160deg, #190D27 0%, #2A091B 52%, #190D27 100%);
+}
+
+.dl-text-gradient {
+  background: linear-gradient(96deg, #FF4D6D 0%, #FF8298 52%, #F8E8DC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dl-btn-primary {
+  background: linear-gradient(110deg, #D7193F 0%, #FF4D6D 100%);
+  box-shadow: 0 12px 32px -10px rgba(255, 77, 109, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dl-btn-primary:hover {
+  background: linear-gradient(110deg, #C01437 0%, #FF3B60 100%);
+  box-shadow: 0 16px 38px -10px rgba(255, 77, 109, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.dl-glass-panel {
+  background: rgba(25, 13, 39, 0.55);
+  border: 1px solid rgba(248, 232, 220, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dl-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 232, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 232, 220, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes dl-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dl-float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.dl-animate-float {
+  animation: dl-float 6s ease-in-out infinite;
+}
+
+.dl-animate-float-delayed {
+  animation: dl-float-delayed 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dl-animate-float,
+  .dl-animate-float-delayed {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
